@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile / Chirper{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Reuse feed styles for posts */
+    .post-card, .user-name, .user-handle, .post-content, .post-footer, .action-item { /* Same as feed */ }
+    
+    /* Profile Specific Header */
+    .profile-header {
+        position: relative;
+        padding: 0;
+        overflow: hidden;
+    }
+    .banner {
+        height: 150px;
+        background: linear-gradient(45deg, #8e2de2, #4a00e0);
+        width: 100%;
+    }
+    .profile-info {
+        padding: 20px;
+        position: relative;
+    }
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 4px solid #0f172a; /* Matches body bg to look like cut-out */
+        position: absolute;
+        top: -50px; /* Pulls it up into banner */
+        left: 20px;
+        background: #333;
+    }
+    .edit-btn {
+        float: right;
+        border: 1px solid var(--glass-border);
+        background: transparent;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: -10px; /* Align with top section */
+    }
+    .edit-btn:hover { background: rgba(255,255,255,0.1); }
+
+    .user-stats {
+        display: flex;
+        gap: 20px;
+        margin-top: 15px;
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+    .stat-value { color: white; font-weight: 700; }
+    
+    .nav-tabs {
+        display: flex;
+        border-bottom: 1px solid var(--glass-border);
+        margin-top: 20px;
+    }
+    .tab-item {
+        flex: 1;
+        text-align: center;
+        padding: 15px;
+        color: var(--text-muted);
+        cursor: pointer;
+        position: relative;
+        font-weight: 600;
+    }
+    .tab-item.active { color: white; }
+    .tab-item.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 25%;
+        width: 50%;
+        height: 4px;
+        background: #8e2de2;
+        border-radius: 2px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- PROFILE HEADER -->
+    <div class="glass-panel profile-header">
+        <div class="banner"></div>
+        <div class="profile-info">
+            <img src="{{ user.profile_picture.url }}" class="profile-avatar" alt="Profile">
+            
+            <button class="edit-btn">Edit Profile</button>
+            
+            <div style="margin-top: 50px;">
+                <h2 style="font-size: 20px; font-weight: 800;">{{ user.first_name }} {{ user.last_name }}</h2>
+                <div style="color: var(--text-muted);">@{{ user.username }}</div>
+            </div>
+
+            <div style="margin-top: 15px; font-size: 15px;">
+                {{ user.bio|default:"No bio yet. Just setting up my Chirper!" }}
+            </div>
+
+            <div class="user-stats">
+                <div><span class="stat-value">142</span> Following</div>
+                <div><span class="stat-value">3,502</span> Followers</div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="tab-item active">Chirps</div>
+            <div class="tab-item">Replies</div>
+            <div class="tab-item">Media</div>
+            <div class="tab-item">Likes</div>
+        </div>
+    </div>
+
+    <!-- USER'S POSTS -->
+    <div class="glass-panel">
+        {% for post in posts %}
+        <div class="post-card" style="display: flex; gap: 15px; border-bottom: 1px solid var(--glass-border); padding: 20px;">
+            <div class="avatar" style="width: 45px; height: 45px; flex-shrink: 0;">
+                {% if post.user.profile_picture %}
+                <img src="{{ post.user.profile_picture.url }}" alt="User" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" />
+                {% else %}
+                <img src="https://via.placeholder.com/150" alt="User" style="width: 100%; height: 100%; border-radius: 50%;" />
+                {% endif %}
+            </div>
+            <div class="post-body" style="flex: 1;">
+                <div class="post-header" style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+                    <span class="user-name" style="font-weight: 700;">{{ post.user.username }}</span>
+                    <span class="user-handle" style="color: var(--text-muted);">@{{ post.user.username }}</span>
+                    <span class="post-time" style="color: var(--text-muted);">· {{ post.created_at|timesince }} ago</span>
+                </div>
+                <div class="post-content" style="margin-bottom: 12px;">
+                    {{ post.content }}
+                    {% if post.image %}
+                    <div style="margin-top: 10px; border-radius: 12px; overflow: hidden;">
+                        <img src="{{ post.image.url }}" alt="Post Image" style="width: 100%; max-height: 400px; object-fit: cover;" />
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="post-footer" style="display: flex; justify-content: space-between; max-width: 80%; color: var(--text-muted);">
+                    <div class="action-item"><i class="fa-regular fa-comment"></i> 0</div>
+                    <div class="action-item"><i class="fa-solid fa-retweet"></i> 0</div>
+                    <div class="action-item"><i class="fa-regular fa-heart"></i> 0</div>
+                    <div class="action-item"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+            <p>You haven't posted anything yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

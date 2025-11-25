@@ -1,0 +1,432 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Social App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+  <!-- Restructured Body for Seamless Background -->
+  <body class="text-white">
+    {% if messages %}
+    <div class="messages-container">
+      {% for message in messages %}
+      <div class="alert {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <!-- Background Container -->
+    <div
+      class="fixed inset-0 bg-gradient-to-br from-gray-900 via-[#1a1c2e] to-black animate-gradient -z-10"
+    >
+      <!-- Decorative Background Blobs -->
+      <div
+        class="absolute top-1/4 left-1/4 w-64 h-64 bg-indigo-600 opacity-20 rounded-full mix-blend-screen blur-3xl float"
+      ></div>
+      <div
+        class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600 opacity-10 rounded-full mix-blend-screen blur-3xl float-delayed"
+      ></div>
+    </div>
+    <!-- Centered Content Container -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <!-- Main Card Container with Dark Glassmorphism -->
+      <div
+        class="relative bg-gray-900/60 backdrop-blur-xl w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden border border-white/10 transition-all duration-300 hover:shadow-indigo-500/10 hover:border-white/20"
+      >
+        <!-- Header / Logo Area -->
+        <div class="p-6 pb-2 text-center">
+          <div
+            class="group inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 text-white mb-3 shadow-lg transform transition-transform duration-300 hover:scale-110 hover:rotate-3"
+          >
+            <!-- Logo Icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-7 w-7"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
+              />
+            </svg>
+          </div>
+          <h1
+            id="main-heading"
+            class="text-2xl font-bold tracking-tight text-white"
+          >
+            Welcome Back
+          </h1>
+          <p
+            id="main-subheading"
+            class="text-sm text-gray-400 mt-2 font-medium"
+          >
+            Connect, Share, and Listen.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex border-b border-gray-700 mx-6">
+          <button
+            id="tab-login"
+            class="w-1/2 py-2.5 text-sm font-semibold text-indigo-400 border-b-2 border-indigo-400 focus:outline-none transition-all duration-300 hover:text-indigo-300"
+            onclick="switchTab('login')"
+          >
+            Log In
+          </button>
+          <button
+            id="tab-signup"
+            class="w-1/2 py-2.5 text-sm font-semibold text-gray-500 border-b-2 border-transparent focus:outline-none transition-all duration-300 hover:text-gray-300"
+            onclick="switchTab('signup')"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Forms Container -->
+        <div class="p-6 pt-4 grid">
+          <!-- Login Form -->
+          <form
+            method="POST"
+            id="login-form"
+            class="space-y-4 col-start-1 row-start-1 transition-opacity duration-300"
+          >
+            {% csrf_token %}
+            <div class="group">
+              <label
+                for="login-username"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1 transition-colors group-focus-within:text-indigo-400"
+                >Username</label
+              >
+              <input
+                type="text"
+                name="login-username"
+                id="login-username"
+                class="w-full px-4 py-2.5 rounded-xl bg-gray-800/50 border-2 border-gray-700 text-white placeholder-gray-500 focus:bg-gray-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 transform focus:scale-[1.02]"
+              />
+            </div>
+            <div class="group">
+              <div class="flex justify-between items-center mb-1 ml-1">
+                <label
+                  for="login-password"
+                  class="block text-xs font-bold text-gray-500 uppercase tracking-wider transition-colors group-focus-within:text-indigo-400"
+                  >Password</label
+                >
+                <a
+                  href="#"
+                  class="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
+                  >Forgot?</a
+                >
+              </div>
+              <input
+                type="password"
+                name="login-password"
+                id="login-password"
+                class="w-full px-4 py-2.5 rounded-xl bg-gray-800/50 border-2 border-gray-700 text-white placeholder-gray-500 focus:bg-gray-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 transform focus:scale-[1.02]"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <div>
+              <button
+                type="submit"
+                name="action_login"
+                value="True"
+                class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition duration-200 ease-in-out transform hover:-translate-y-0.5 active:scale-95 shadow-lg hover:shadow-indigo-500/20"
+              >
+                Sign In
+              </button>
+            </div>
+
+            <!-- Social Login Divider -->
+            <div class="relative my-5">
+              <div
+                class="absolute inset-0 flex items-center"
+                aria-hidden="true"
+              >
+                <div class="w-full border-t border-gray-700"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span
+                  class="px-3 bg-gray-800/80 text-gray-500 font-medium backdrop-blur-sm"
+                  >Or continue with</span
+                >
+              </div>
+            </div>
+
+            <!-- Social Login Buttons -->
+            <div class="flex gap-3">
+              <button
+                type="button"
+                class="flex-1 flex justify-center items-center gap-2 px-4 py-2.5 border-2 border-gray-700 rounded-xl hover:bg-gray-800 hover:border-gray-600 transition-all duration-200 active:scale-95 text-sm font-semibold text-gray-300"
+              >
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clip-path="url(#clip0_17_80)">
+                    <path
+                      fill="#FFC107"
+                      d="M43.611 20.083H42V20H24V28H35.303C33.674 32.69 29.22 36 24 36C17.373 36 12 30.627 12 24C12 17.373 17.373 12 24 12C27.059 12 29.842 13.154 31.961 15.039L37.617 9.383C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24C4 35.045 12.955 44 24 44C35.045 44 44 35.045 44 24C44 22.659 43.862 21.35 43.611 20.083Z"
+                    ></path>
+                    <path
+                      fill="#FF3D00"
+                      d="M6.306 14.691L12.371 19.449C14.482 13.013 18.96 9.02 24 9.02C27.059 9.02 29.842 10.174 31.961 12.059L37.617 6.403C34.046 3.073 29.268 1.02 24 1.02C16.318 1.02 9.506 5.27 6.306 11.711Z"
+                    ></path>
+                    <path
+                      fill="#4CAF50"
+                      d="M24 44C29.166 44 33.616 42.13 36.919 39.125L31.308 34.375C29.22 35.99 26.75 37 24 37C18.795 37 14.38 33.158 12.922 28.288L6.714 33.26C9.506 39.73 16.318 44 24 44Z"
+                    ></path>
+                    <path
+                      fill="#1976D2"
+                      d="M43.611 20.083H42V20H24V28H35.303C33.674 32.69 29.22 36 24 36C23.986 36 23.972 36 23.958 36C23.951 36 23.944 36 23.937 36C17.373 36 12 30.627 12 24C12 17.373 17.373 12 24 12C27.059 12 29.842 13.154 31.961 15.039L37.617 9.383C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24C4 35.045 12.955 44 24 44C35.045 44 44 35.045 44 24C44 22.659 43.862 21.35 43.611 20.083Z"
+                    ></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_17_80">
+                      <rect width="48" height="48" fill="white"></rect>
+                    </clipPath>
+                  </defs>
+                </svg>
+                Google
+              </button>
+              <button
+                type="button"
+                class="flex-1 flex justify-center items-center gap-2 px-4 py-2.5 border-2 border-gray-700 rounded-xl hover:bg-gray-800 hover:border-gray-600 transition-all duration-200 active:scale-95 text-sm font-semibold text-gray-300"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  ></path>
+                </svg>
+                X
+              </button>
+            </div>
+            <p class="text-center text-xs text-gray-500 mt-3 font-medium">
+              By joining, you agree to our
+              <a
+                href="#"
+                class="text-indigo-400 hover:text-indigo-300 underline transition-colors"
+                >Terms of Service</a
+              >
+              and
+              <a
+                href="#"
+                class="text-indigo-400 hover:text-indigo-300 underline transition-colors"
+                >Privacy Policy</a
+              >.
+            </p>
+          </form>
+          <!-- Signup Form (Hidden by default) -->
+          <form
+            method="POST"
+            id="signup-form"
+            class="space-y-4 col-start-1 row-start-1 transition-opacity duration-300 opacity-0 pointer-events-none hidden min-h-[580px]"
+          >
+            {% csrf_token %}
+            <div class="group">
+              <label
+                for="signup-username"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1 transition-colors group-focus-within:text-indigo-400"
+                >Username</label
+              >
+              <input
+                type="text"
+                id="signup-username"
+                class="w-full px-4 py-2.5 rounded-xl bg-gray-800/50 border-2 border-gray-700 text-white placeholder-gray-500 focus:bg-gray-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 transform focus:scale-[1.02]"
+                name="signup-username"
+              />
+            </div>
+            <div class="group">
+              <label
+                for="signup-first_name"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1 transition-colors group-focus-within:text-indigo-400"
+                >First Name</label
+              >
+              <input
+                type="text"
+                id="signup-first_name"
+                class="w-full px-4 py-2.5 rounded-xl bg-gray-800/50 border-2 border-gray-700 text-white placeholder-gray-500 focus:bg-gray-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 transform focus:scale-[1.02]"
+                name="signup-first_name"
+              />
+            </div>
+            <div class="group">
+              <label
+                for="signup-last_name"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1 transition-colors group-focus-within:text-indigo-400"
+                >Last Name</label
+              >
+              <input
+                type="text"
+                id="signup-last_name"
+                class="w-full px-4 py-2.5 rounded-xl bg-gray-800/50 border-2 border-gray-700 text-white placeholder-gray-500 focus:bg-gray-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 transform focus:scale-[1.02]"
+                name="signup-last_name"
+              />
+            </div>
+            <div class="group">
+              <label
+                for="signup-email"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1 transition-colors group-focus-within:text-indigo-400"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="signup-email"
+                class="w-full px-4 py-2.5 rounded-xl bg-gray-800/50 border-2 border-gray-700 text-white placeholder-gray-500 focus:bg-gray-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 transform focus:scale-[1.02]"
+                placeholder="you@example.com"
+                name="signup-email"
+              />
+            </div>
+            <div class="group">
+              <label
+                for="signup-password1"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1 transition-colors group-focus-within:text-indigo-400"
+                >Enter Password</label
+              >
+              <input
+                type="password"
+                id="signup-password"
+                class="w-full px-4 py-2.5 rounded-xl bg-gray-800/50 border-2 border-gray-700 text-white placeholder-gray-500 focus:bg-gray-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 transform focus:scale-[1.02]"
+                placeholder="••••••••"
+                name="signup-password1"
+              />
+              <p class="text-xs text-gray-500 mt-1 ml-1">
+                Must be at least 8 characters
+              </p>
+            </div>
+            <div class="group">
+              <label
+                for="signup-password2"
+                class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1 ml-1 transition-colors group-focus-within:text-indigo-400"
+                >Re-enter Password</label
+              >
+              <input
+                type="password"
+                id="signup-password2"
+                class="w-full px-4 py-2.5 rounded-xl bg-gray-800/50 border-2 border-gray-700 text-white placeholder-gray-500 focus:bg-gray-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all duration-200 transform focus:scale-[1.02]"
+                placeholder="••••••••"
+                name="signup-password2"
+              />
+            </div>
+
+            <div>
+              <button
+                type="submit"
+                name="action_signup"
+                value="True"
+                class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition duration-200 ease-in-out transform hover:-translate-y-0.5 active:scale-95 shadow-lg hover:shadow-indigo-500/20"
+              >
+                Create Account
+              </button>
+            </div>
+
+            <p class="text-center text-xs text-gray-500 mt-3 font-medium">
+              By joining, you agree to our
+              <a
+                href="#"
+                class="text-indigo-400 hover:text-indigo-300 underline transition-colors"
+                >Terms of Service</a
+              >
+              and
+              <a
+                href="#"
+                class="text-indigo-400 hover:text-indigo-300 underline transition-colors"
+                >Privacy Policy</a
+              >.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const loginForm = document.getElementById("login-form");
+      const signupForm = document.getElementById("signup-form");
+      const tabLogin = document.getElementById("tab-login");
+      const tabSignup = document.getElementById("tab-signup");
+      const mainHeading = document.getElementById("main-heading");
+      const mainSubheading = document.getElementById("main-subheading");
+
+      let currentActiveTab = "login";
+
+      function switchTab(tab) {
+        currentActiveTab = tab;
+
+        if (tab === "login") {
+          // Update Text and Title
+          document.title = "Log In - Social App";
+          mainHeading.textContent = "Welcome Back";
+          mainSubheading.textContent = "Connect, Share, and Listen.";
+
+          // Show Login Form
+          signupForm.classList.add("hidden");
+          loginForm.classList.remove("hidden");
+          loginForm.classList.remove("opacity-0", "pointer-events-none");
+          signupForm.classList.add("opacity-0", "pointer-events-none");
+
+          // Style Tabs
+          tabLogin.classList.add("text-indigo-400", "border-indigo-400");
+          tabLogin.classList.remove("text-gray-500", "border-transparent");
+
+          tabSignup.classList.add("text-gray-500", "border-transparent");
+          tabSignup.classList.remove("text-indigo-400", "border-indigo-400");
+        } else {
+          // Update Text and Title
+          document.title = "Sign Up - Social App";
+          mainHeading.textContent = "Create an Account";
+          mainSubheading.textContent = "Join our community today.";
+
+          // Show Signup Form
+          loginForm.classList.add("hidden");
+          signupForm.classList.remove("hidden");
+          signupForm.classList.remove("opacity-0", "pointer-events-none");
+          loginForm.classList.add("opacity-0", "pointer-events-none");
+
+          // Style Tabs
+          tabSignup.classList.add("text-indigo-400", "border-indigo-400");
+          tabSignup.classList.remove("text-gray-500", "border-transparent");
+
+          tabLogin.classList.add("text-gray-500", "border-transparent");
+          tabLogin.classList.remove("text-indigo-400", "border-indigo-400");
+        }
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        // Switch to the active tab provided by Django on page load
+        const initialTab = "{{ active_tab }}";
+        if (initialTab === "signup") {
+          switchTab("signup");
+        }
+
+        // Set a timeout to run after 3 seconds (3000 milliseconds)
+        setTimeout(function () {
+          // Select all elements with the class 'alert'
+          const alerts = document.querySelectorAll(".alert");
+
+          alerts.forEach(function (alert) {
+            // 1. Add a CSS transition for smooth fading
+            alert.style.transition = "opacity 0.5s ease";
+
+            // 2. Set opacity to 0 (invisible)
+            alert.style.opacity = "0";
+
+            // 3. After the fade (500ms), remove it from the HTML entirely
+            setTimeout(function () {
+              alert.remove();
+            }, 500);
+          });
+        }, 3000); // Change this number to make it stay longer/shorter
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+{% extends 'base.html' %} {% block title %}Home / Chirper{% endblock %} 
+{% block extra_css %}
+<style>
+  /* Feed Specific CSS */
+  .create-post {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #333;
+    object-fit: cover;
+    border: 2px solid #8e2de2;
+    padding: 2px;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+
+  textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 15px;
+    color: white;
+    resize: none;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 10px;
+    transition: 0.3s;
+  }
+  textarea:focus {
+    border-color: #8e2de2;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .post-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .attach-icons i {
+    margin-right: 15px;
+    cursor: pointer;
+    color: #8e2de2;
+    font-size: 18px;
+  }
+
+  /* Post Card */
+  .post-card {
+    display: flex;
+    gap: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .post-card:hover {
+    background: rgba(30, 41, 59, 0.9);
+  }
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .user-name {
+    font-weight: 700;
+    color: white;
+  }
+  .user-handle,
+  .post-time {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .post-content {
+    color: #e2e8f0;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .post-footer {
+    display: flex;
+    justify-content: space-between;
+    max-width: 80%;
+    color: var(--text-muted);
+  }
+  .action-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+  .action-item:hover {
+    color: #8e2de2;
+  }
+</style>
+{% endblock %} {% block content %}
+<!-- CREATE POST -->
+<div class="glass-panel create-post">
+  <div class="avatar" style="margin-top: -10px;">
+    {% if user.profile_picture %}
+    <img src="{{ user.profile_picture.url }}" alt="User" />
+    {% else %}
+    <img src="https://via.placeholder.com/150" alt="User" />
+    {% endif %}
+  </div>
+  <div style="flex: 1; padding: 10px;">
+    <form method="POST" action="{% url 'feed_page' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <textarea placeholder="What's happening?" rows="3" name="content"></textarea>
+      <div class="post-actions">
+        <div class="attach-icons">
+          <input type="file" name="image" id="hidden-file-input" style="display: none;" accept="image/*" onchange="showFileName()">
+          <label for="hidden-file-input" class="upload-label" title="Upload Image">
+              <i class="fa-regular fa-image"></i>
+          </label>                        
+          <i class="fa-solid fa-gift"></i>
+        </div>
+        <button type="submit" class="btn-primary">Post</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% for post in posts %}
+<div class="glass-panel post-card">
+  <div class="avatar">
+    {% if post.user.profile_picture %}
+    <img src="{{ post.user.profile_picture.url }}" alt="User" />
+    {% else %}
+    <img src="https://via.placeholder.com/150" alt="User" />
+    {% endif %}
+  </div>
+  <div class="post-body">
+    <div class="post-header">
+      <span class="user-name">{{ post.user.first_name }} {{ post.user.last_name }}</span>
+      <span class="user-handle">@{{ post.user.username }}</span>
+      <span class="post-time">{{ post.created_at }}</span>
+    </div>
+    <div class="post-content">
+      {{ post.content }}
+      {% if post.image %}
+      <div style="margin-top: 10px; border-radius: 12px; overflow: hidden;">
+        <img
+          src="{{ post.image.url }}"
+          alt="Post Image"
+          style="width: 100%; max-height: 400px; object-fit: cover;"
+        />
+      </div>
+      {% endif %}
+    </div>
+    <div class="post-footer">
+      <div class="action-item"><i class="fa-regular fa-comment"></i> 5</div>
+      <div class="action-item"><i class="fa-solid fa-retweet"></i> 12</div>
+      <div class="action-item"><i class="fa-regular fa-heart"></i> 48</div>
+    </div>
+  </div>
+</div>
+{% endfor %}
+<script>
+  function showFileName() {
+      const fileInput = document.getElementById('hidden-file-input');
+      const fileNameDisplay = document.getElementById('file-name');
+      
+      if (fileInput.files.length > 0) {
+          // Truncate name if too long
+          let name = fileInput.files[0].name;
+          if (name.length > 30) name = name.substring(0, 27) + '...';
+          
+          fileNameDisplay.innerHTML = `<i class="fa-solid fa-paperclip"></i> ${name}`;
+          fileNameDisplay.style.color = "#8e2de2";
+      } else {
+          fileNameDisplay.textContent = "";
+      }
+  }
+</script>
+{% endblock %}
