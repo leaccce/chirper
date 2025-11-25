@@ -1,136 +1,57 @@
-Chirper 🐦
+# Chirper 🐦
 
-A modern, Django-based social media application featuring a custom authentication system, image sharing, and a responsive "glassmorphism" UI.
+A robust, full-stack social media application built with **Django**, featuring a custom authentication flow, rich media handling, and a modern **Glassmorphism** UI.
 
-✨ Features
+## 📖 About The Project
 
-Custom Authentication System:
+Chirper is a Twitter/X-style social feed designed to demonstrate advanced Django patterns. Unlike basic tutorials, this project implements production-ready concepts such as the **PRG (Post/Redirect/Get)** pattern for form handling, **Custom User Models** for scalability, and **Session Security** to prevent unauthorized access.
 
-Unified Login/Signup page with tabbed interface.
+The frontend uses **vanilla CSS** with a custom design system based on translucent "glass" panels, offering a responsive experience without relying on heavy frameworks like Bootstrap or Tailwind.
 
-Custom User Model (extending AbstractUser) with Bio and Profile Picture support.
+## ✨ Key Features
 
-Secure redirection logic (PRG Pattern) to prevent form resubmission errors.
+### 🔐 Authentication & Security
+- **Custom User Model**: Extends `AbstractUser` to support bio, profile_picture, and future fields natively.
+- **Unified Auth Interface**: Tabbed Login/Signup view with JavaScript-free fallback capability.
+- **Smart Redirection**:
+  - PRG Pattern: Eliminates "Confirm Form Resubmission" warnings on refresh.
+  - Session Guard: Redirects logged-in users away from auth pages and prevents back-button access to protected content after logout.
+- **CSRF Protection**: Configured for both local development and cloud environments (GitHub Codespaces/Replit).
 
-"Back-button protection" to prevent access to protected pages after logout.
+### 📱 Dynamic Feed
+- **Multimedia Support**: Users can create posts with text and upload images via a hidden, styled file input.
+- **Live Feedback**: Integrated Django Messages Framework provides instant, disappearing alerts.
+- **Chronological Stream**: Newest posts appear first, rendered via a clean card layout.
+- **Smart Validation**: Prevents empty posts and validates image file types server-side.
 
-Dynamic Feed:
+### 🎨 UI/UX Design
+- **Glassmorphism Aesthetic**: Uses `backdrop-filter: blur()`, semi-transparent backgrounds, and gradients.
+- **Responsive Layout**:
+  - Desktop: 3-column layout (Nav | Feed | Widgets)
+  - Mobile: Collapsible sidebar and optimized touch targets
+- **Interactive Elements**: JavaScript-enhanced file inputs that show previews before posting.
 
-Real-time chronological post stream.
+## 🛠️ Tech Stack
 
-Support for rich text content and image uploads.
+| Component   | Technology                          |
+|-------------|-------------------------------------|
+| Backend     | Python, Django 4.x                  |
+| Database    | SQLite (Dev) / PostgreSQL (Ready)   |
+| Frontend    | HTML5, CSS3 (Custom Variables), JavaScript |
+| Media       | Pillow (Image Processing)           |
+| Icons       | FontAwesome 6                       |
 
-AJAX-free immediate feedback with Django Messages (Success/Error alerts).
+## 🚀 Getting Started
 
-Modern UI/UX:
+Follow these steps to set up the project locally.
 
-Dark mode aesthetic with Glassmorphism design principles.
+### Prerequisites
+- Python 3.8 or higher
+- pip (Python Package Installer)
 
-Responsive layout (Sidebar navigation, Feed, Widget area).
+### Installation
 
-Interactive JavaScript for file selection previews and alert dismissal.
-
-🛠️ Tech Stack
-
-Backend: Django (Python)
-
-Frontend: HTML5, CSS3, JavaScript
-
-Database: SQLite (Default) / Easy to switch to PostgreSQL
-
-Styling: Custom CSS with FontAwesome icons
-
-🚀 Getting Started
-
-Follow these instructions to get the project up and running on your local machine.
-
-Prerequisites
-
-Python 3.8 or higher installed.
-
-pip (Python package manager).
-
-Installation
-
-Clone the repository
-
-git clone [https://github.com/yourusername/chirper.git](https://github.com/yourusername/chirper.git)
-cd chirper
-
-
-Create a Virtual Environment (Recommended)
-
-# Windows
-python -m venv venv
-venv\Scripts\activate
-
-# Mac/Linux
-python3 -m venv venv
-source venv/bin/activate
-
-
-Install Dependencies
-
-pip install django pillow
-
-
-Apply Database Migrations
-
-python manage.py makemigrations
-python manage.py migrate
-
-
-Create a Superuser (To access the Admin Panel)
-
-python manage.py createsuperuser
-
-
-Run the Server
-
-python manage.py runserver
-
-
-Access the App
-
-Open http://127.0.0.1:8000/auth/ to log in or sign up.
-
-Open http://127.0.0.1:8000/admin/ to manage users and posts.
-
-📂 Project Structure
-
-chirper/
-├── manage.py
-├── chirper/             # Main project configuration
-│   ├── settings.py
-│   └── urls.py
-├── loginsignup/         # App: Custom Auth & User Model
-│   ├── models.py        # Contains CustomUser
-│   └── views.py         # Login/Signup logic
-├── feed/                # App: Posts & Home Stream
-│   ├── models.py        # Contains Post model
-│   └── views.py         # Feed logic & Image handling
-├── media/               # User uploaded files (images)
-└── templates/           # HTML files (base.html, feed.html, etc.)
-
-
-📸 Screenshots
-
-(Add screenshots of your Login Page and Feed here)
-
-🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-Fork the Project
-
-Create your Feature Branch (git checkout -b feature/AmazingFeature)
-
-Commit your Changes (git commit -m 'Add some AmazingFeature')
-
-Push to the Branch (git push origin feature/AmazingFeature)
-
-Open a Pull Request
-
-📄 License
-
-Distributed under the MIT License. See LICENSE for more information.
+1. **Clone the Repository**
+   ```bash
+   git clone https://github.com/yourusername/chirper.git
+   cd chirper
